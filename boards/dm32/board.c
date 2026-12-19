@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 The RadioFoundry Authors
+// Copyright (c) 2026 Trey Spooner
 // Baofeng DM-32UV: board descriptor, IO mux and reset-time pin levels, key map
 #include "board.h"
 #include "config.h"
@@ -7,6 +8,9 @@
 #include <pins.h>
 #include "power_levels.h"
 #include "platform.h"
+#if defined(BOARD_BT_MODULE_PROBE)
+#include "bt_probe.h"
+#endif
 #ifdef BOARD_IO_HEADER
 #include BOARD_IO_HEADER
 #endif
@@ -61,6 +65,13 @@ static const board_power_band_t power_bands[] = {
 // RF section, B the newer one, "no lock" neither); the HR_C7000 is the MCU line
 bool dm32_hw_line(uint8_t i, uint8_t *role, char *buf, uint8_t len)
 {
+#if defined(BOARD_BT_MODULE_PROBE)
+	if (i == 1) {
+		*role = BOARD_HW_BOARD;
+		str_copy(buf, len, "BT bench probe");
+		return true;
+	}
+#endif
 	if (i != 0) {
 		return false;
 	}
@@ -235,5 +246,8 @@ void board_init(void)
 #endif
 #if CONFIG_BCAST_FM
 	hrc_bcast_init(&bcast_cfg);
+#endif
+#if defined(BOARD_BT_MODULE_PROBE)
+	dm36_bt_probe_start();
 #endif
 }

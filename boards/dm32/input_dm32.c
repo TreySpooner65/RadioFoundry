@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 The RadioFoundry Authors
+// Copyright (c) 2026 Trey Spooner
 // DM-32UV keypad, side keys, PTT and encoder (docs/spec/hardware-dm32.md 6.1-6.3).
 // The keypad rows are LCD DB0-DB4: a scan takes them back from the LCD controller under the LCD bus lock. SK1 / SK2
 // pull columns 3 / 4 low with no row driven (keymatrix.h).
 #include "dm32.h"
 #include <pins.h>
 #include "platform.h"
+#if defined(BOARD_BT_MODULE_PROBE)
+#include "bt_probe.h"
+#endif
 #include "hal_time.h"
 #include "input/keymatrix/keymatrix.h"
 #include "input/quadrature/quadrature.h"
@@ -115,6 +119,9 @@ static void init(void)
 // Called every 10 ms: a change is reported once two scans in a row agree
 static uint32_t scan(void)
 {
+#if defined(BOARD_BT_MODULE_PROBE)
+	dm36_bt_probe_poll();
+#endif
 	hrc_gpio_watch_scan();
 	uint32_t raw = scan_matrix();
 #ifdef PIN_SK1
@@ -123,9 +130,14 @@ static uint32_t scan(void)
 	shared_ptt_line_t line = { .flagged = hrc_host_uart_line_errors(), .keyed = dm32_radio_transmitting() };
 	line.rx_seen = hrc_host_uart_last_rx(&line.rx_ms);
 	line.tx_seen = hrc_host_uart_last_tx(&line.tx_ms);
+#if defined(BOARD_BT_MODULE_PROBE)
+	// Do not allow the shared cable/PTT line to key the radio on this bench-only image.
+	(void)line;
+#else
 	if (shared_ptt_pressed(&ptt_gate, !hrc_pin_read(PIN_PTT), &line, hal_millis())) {
 		raw |= 1u << KEY_PTT;
 	}
+#endif
 	if (raw == last_raw) {
 		stable = raw;
 	}

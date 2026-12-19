@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 The RadioFoundry Authors
+# Copyright (c) 2026 Trey Spooner
 HERE := $(dir $(lastword $(MAKEFILE_LIST)))
 TESTS += txBandsTest
 txBandsTest: $(HERE)txBandsTest.c $(HERE)../../dm32/bands.h $(HERE)../pins.h $(HERE)../../dm32/pins.h $(ROOT)/hal/board.h fuzz.h
@@ -23,3 +24,9 @@ receiveControlTest: $(HERE)receiveControlTest.c $(HERE)../../dm32/power_dm32.c $
 		-I$(dir $<).. -I$(ROOT)/boards/dm32 -I$(ROOT)/hal -I$(ROOT)/platform/hrc7000 -o $@ $(wordlist 1,2,$^)
 run-boards:: receiveControlTest
 	./receiveControlTest
+
+TESTS += btProbeTest
+btProbeTest: $(HERE)btProbeTest.c $(HERE)../bt_probe.c $(HERE)../bt_probe.h $(HERE)../pins.h
+	$(CC) $(CFLAGS) -I$(dir $<).. -I$(ROOT)/platform/hrc7000 -o $@ $<
+run-boards:: btProbeTest
+	./btProbeTest

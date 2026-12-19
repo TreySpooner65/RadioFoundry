@@ -1,11 +1,15 @@
 // SPDX-License-Identifier: MIT
 // Copyright (c) 2026 The RadioFoundry Authors
+// Copyright (c) 2026 Trey Spooner
 // DM-32UV debug link view keys (the `board` section, docs/spec/debuglink.md 3.7; key list in
 // docs/spec/hardware-dm32.md 9): what a HIL test needs to see of the speaker path and the receiver
 #include "config.h"
 #if CONFIG_DEBUGLINK	// the whole file
 #include "dm32.h"
 #include "debuglink/dl_fmt.h"
+#if defined(BOARD_BT_MODULE_PROBE)
+#include "bt_probe.h"
+#endif
 
 bool dm32_view_line(uint8_t i, char *buf, uint8_t len)
 {
@@ -21,6 +25,23 @@ bool dm32_view_line(uint8_t i, char *buf, uint8_t len)
 		dl_fmt(buf, len, "rx_gain=0x%04x", (unsigned)v);
 		return true;
 	}
+#if defined(BOARD_BT_MODULE_PROBE)
+	case 2:
+		dl_fmt(buf, len, "bt_probe=%u", (unsigned)dm36_bt_probe_power());
+		return true;
+	case 3:
+		dl_fmt(buf, len, "bt_rx_baud=115200");
+		return true;
+	case 4:
+		dl_fmt(buf, len, "bt_rx_good=%lu", (unsigned long)dm36_bt_probe_good());
+		return true;
+	case 5:
+		dl_fmt(buf, len, "bt_rx_bad=%lu", (unsigned long)dm36_bt_probe_bad());
+		return true;
+	case 6:
+		dl_fmt(buf, len, "bt_rx_tail=0x%08lx", (unsigned long)dm36_bt_probe_tail());
+		return true;
+#endif
 	default:
 		return false;
 	}
