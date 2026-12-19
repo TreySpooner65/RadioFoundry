@@ -625,6 +625,31 @@ Open item: identify the part and the GPIO that drives it, then add `hal_power_t.
 
 ---
 
+### 6.7 Bluetooth Low Energy programming (open)
+
+The current board port has no Bluetooth host link. The hardware map lists UART0 for the programming cable and
+UART1 for GPS. UART2 and UART3 are unused by the present firmware; that does not establish that either is wired
+to a Bluetooth module. The presence of an internal module on this model and its board revisions remains
+unconfirmed. A Bluetooth adapter on the accessory jack must not be mistaken for an internal module.
+
+For a handset with a module, record the board revision, module marking, supply and enable polarity, logic levels,
+UART routing and pin mux, baud rate and the module's startup and data-link events. With the stock radio in its
+normal programming mode, record the advertising name, GATT service and characteristic UUIDs, characteristic
+properties, negotiated MTU, maximum reliable write size and response framing. Use owner-observed traffic and
+public documentation, not firmware code or dumps. Confirm that enabling the module does not disturb GPS,
+the accessory jack, or the shared PTT line.
+
+BLE codeplug programming should use the existing CPS host link
+([open-firmware-cps.md](open-firmware-cps.md)), over the shared Bluetooth service proposed in
+[#2026](https://github.com/RadioFoundry/RadioFoundry/pull/2026). Prefer that service's serial data transport,
+with a module command-set driver only if the measured module requires one. If the handset lacks an internal
+module, a separately powered accessory-jack bridge is a distinct hardware option (see
+[#94](https://github.com/RadioFoundry/RadioFoundry/issues/94)), not evidence of native support.
+
+Do not enable new pins or mark Bluetooth supported until the hardware is identified. No board changes are needed
+for the external bridge to carry the existing wired CPS protocol if the bridge provides a transparent, reliable
+serial stream.
+
 ## 7. LCD panel
 
 240 × 320 color TFT with an ST7789-class controller on the 8-bit i8080 bus (command set matches ST7789; no datasheet is available). RGB565, two bytes per pixel.

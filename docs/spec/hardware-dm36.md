@@ -39,6 +39,47 @@ The keypad shares pins with the display. The two side keys have their own active
 
 Firmware drives PTB16 low during board initialization to disable the fitted module. The board uses the programming cable for host traffic.
 
+### 6.1 Bluetooth Low Energy programming (open)
+
+The public [FCC filing for 2AJGM-DM36](https://fccid.io/2AJGM-DM36) identifies a shielded ET25SE module on
+the photographed board. The filing includes both Low Energy and BR/EDR testing; the user manual describes app
+programming. The hardware identification is also recorded in
+[#452](https://github.com/RadioFoundry/RadioFoundry/issues/452). The current board initialization holds the
+module disabled at PTB16. The enable connection is not proof of the UART routing, module command set, or GATT
+service used for programming. Check those on the actual board revision before changing the pin mux or power state.
+
+Field Programmer development has observed a successful BLE connection but repeated failure around 50% of a
+codeplug read, with intermittent writes following radio restarts. These are client-side observations only: the
+exact firmware build, failed request or address, packet trace and reset cause have not been established in this
+record. Do not conclude that the module or firmware is at fault. Repeat the same read over the cable and BLE
+with the firmware version, request address and length, bytes received, response latency, disconnect reason and
+reset reason recorded. Compare the first failing request rather than the progress percentage.
+
+The proposed implementation depends on the shared Bluetooth service in
+[#2026](https://github.com/RadioFoundry/RadioFoundry/pull/2026), including its optional host link. Determine whether
+the ET25SE exposes a transparent serial bridge or needs a command-set driver; the module marking alone does not
+prove compatibility with an existing dialect. Keep the wiring and supply control in the board port and any
+verified reusable module protocol in the shared Bluetooth drivers. Feed the established host link and
+[CPS protocol](open-firmware-cps.md), without a second codeplug parser or a second image format.
+
+### 6.2 Bring-up gates for BLE programming
+
+| Stage | Evidence required |
+|---|---|
+| Hardware | Board and module revisions; confirmed supply, enable polarity, UART RX/TX route, levels, pin mux, baud and startup exchange. Cable remains functional. |
+| BLE discovery | Advertising and GATT service/characteristic UUIDs and properties; pairing and authorization behavior; default and negotiated MTU; subscribe to replies before transmitting. |
+| Stream | Both directions preserve all bytes across fragmented and coalesced payloads. Measure reliable acknowledged write size, pacing and notification throughput at the minimum MTU and negotiated MTU. Acknowledgment of a GATT write alone does not prove delivery to CPS. |
+| Read-only CPS | Request radio identity and a small read first, then read the full codeplug with the existing protocol. Compare byte for byte with a wired read on the same unchanged radio. Check the previous failure point and the last block. |
+| Recovery | Exercise disconnect, partial frame, timeout, link disable, and reconnection mid-read. A new session must not receive stale bytes or leave the wired port occupied; verify the watchdog and reset reason. Retry only complete idempotent reads, not unconfirmed mutations. |
+| Writes | After read tests pass and with a known-good backup, write a small disposable test change through the established CPS session, read back over both transports, then restore. Exercise interrupted write and cable recovery before full-image writes, and verify channels, zones, contacts and settings. |
+| Authorization | Computer link off at boot, explicit owner authorization before CPS access, no access by an unknown peer, no firmware-update or bootloader path exposed over BLE. No Bluetooth PTT or audio as part of this programming-only bring-up. |
+
+Report the measurements with the exact firmware commit and radio revision. Use the existing host tests for the
+shared stream, session ownership and CPS framing; add cases for any module-specific parser and failures observed
+on the bench. Add hardware-in-the-loop tests only after the port is implemented. Verify both feature-on and
+feature-off builds and their flash and RAM usage. The original cable, normal receive, keypad and power-off must work
+with the module disabled or absent. Bluetooth programming remains unimplemented until the port is verified.
+
 ## 7. Display
 
 The shared ST7789-class display driver drives the 240 × 320 panel over the i8080 bus. Verify the visible edges and backlight on the handset. [Panel reset and initialization](display-st7789.md#reset-and-initialization)
