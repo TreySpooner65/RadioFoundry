@@ -1238,14 +1238,19 @@ msgid "Hold"
 msgstr "Maintenir"
 
 #: core/ui/ui_bt.c
-msgctxt "BT_STATE_NO_MODULE"
-msgid "No Bluetooth module found"
-msgstr "Aucun module Bluetooth"
+msgctxt "BT_STATE_POWER_UNVERIFIED"
+msgid "Power on, link unverified"
+msgstr "Activé, liaison non vérifiée"
 
 #: core/ui/ui_bt.c
 msgctxt "BT_STATE_OFF"
 msgid "Bluetooth is off"
 msgstr "Bluetooth désactivé"
+
+#: core/ui/ui_bt.c
+msgctxt "BT_STATE_NO_MODULE"
+msgid "No Bluetooth module found"
+msgstr "Aucun module Bluetooth"
 
 #: core/ui/ui_bt.c
 msgctxt "BT_STATE_STARTING"

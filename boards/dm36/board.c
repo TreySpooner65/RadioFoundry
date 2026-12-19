@@ -8,6 +8,9 @@
 #endif
 #include "dm32.h"
 #include "platform.h"
+#if defined(BOARD_BT_MODULE_PROBE) && CONFIG_BT
+#include "bt_probe.h"
+#endif
 #include "hrc_afsk.h"
 #include "hrc_bcast.h"
 #if CONFIG_BCAST_FM
@@ -54,6 +57,9 @@ const hal_flash_map_t board_flash_map = {
 
 const board_t board = {
 	.name = "Baofeng DM-36",
+#if defined(BOARD_BT_MODULE_PROBE) && CONFIG_BT
+	.bt = &dm36_bt_probe_hal,
+#endif
 #include "../dm32/board_fields.h"
 #if CONFIG_AIR
 	.baseband = &hrc_baseband,

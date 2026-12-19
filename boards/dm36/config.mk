@@ -4,6 +4,12 @@
 # (PPP, ppp.md 6): on the bench 81 of 180 frames of a call got out
 CONFIG_NET_USRP ?= n
 include boards/dm32/config.mk
+# Bench module power and passive serial capture only. No data or audio transport.
+ifeq ($(DM36_BT_PROBE),y)
+CONFIG_BT ?= y
+CONFIG_BT_AUDIO ?= n
+CONFIG_BT01 ?= n
+endif
 CONFIG_VIBRATE ?= n
 BOARD_NOT_WRITTEN += VIBRATE # the motor is held off at boot
 CONFIG_GPS ?= n

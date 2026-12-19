@@ -40,6 +40,8 @@ static inline uint8_t bt_flag_set_level(uint8_t flags, uint8_t shift, uint8_t le
 
 // A module is there and answered
 bool bt_present(void);
+// A fitted module has only power control until its transport is established.
+bool bt_power_only(void);
 // The module is a serial bridge only (hal_bt_t serial_only): no scan, pairing, name or PIN
 bool bt_serial_only(void);
 // The module can't do cap (HAL_BT_CAP_*, hal_bt_t.lacks); false without a module

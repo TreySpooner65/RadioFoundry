@@ -129,7 +129,7 @@ static const char *why_not(uint16_t row)
 
 // ======================= Bluetooth (the main page) =======================
 
-static uint16_t bt_count(void) { return R_COUNT; }
+static uint16_t bt_count(void) { return bt_power_only() ? 1u : R_COUNT; }
 
 static void on_off(sbuf_t *b, bool on)
 {
@@ -197,7 +197,10 @@ static const char *bt_body(void)
 	sbuf_t b;
 	bt_status(&st);
 	sb_init(&b, body, sizeof body);
-	if (!st.present)
+	if (bt_power_only())
+		sb_str(&b, bt_on() ? TR(BT_STATE_POWER_UNVERIFIED, "Power on, link unverified") :
+		       TR(BT_STATE_OFF, "Bluetooth is off"));
+	else if (!st.present)
 		sb_str(&b, TR(BT_STATE_NO_MODULE, "No Bluetooth module found"));
 	else if (!bt_on() || st.state == HAL_BT_OFF)
 		sb_str(&b, TR(BT_STATE_OFF, "Bluetooth is off"));

@@ -1070,6 +1070,12 @@ static const flow_t flows[] = {
 	  "screen=bluetooth toast=Connect_from_the_phone_or_computer", 2, false },
 	{ "S Bluetooth serial bridge: no pairing", "bt:serial ok 7 6 up up ok", "down down ok",
 	  "screen=bluetooth toast=Not_on_this_radio", 3, false },
+	{ "S Bluetooth power-only module opens", "bt:power", "ok 7 6 up up ok",
+	  "screen=bluetooth shows=Bluetooth_is_off hides=Pair_a_device", 6, false },
+	{ "S Bluetooth power-only module can switch on", "bt:power ok 7 6 up up ok", "ok",
+	  "screen=bluetooth shows=Power_on,_link_unverified", 1, false },
+	{ "S Bluetooth power-only module can switch off", "bt:power ok 7 6 up up ok ok", "ok",
+	  "screen=bluetooth shows=Bluetooth_is_off", 1, false },
 	{ "S Bluetooth without a module says so", "bt:none", "ok 7 6 up up ok",
 	  "toast=No_Bluetooth_module_found", 6, false },
 #endif

@@ -2419,7 +2419,7 @@ static const ui_gps_sat_t sim_sats[] = {
 #include "bt/bt.h"
 #define SIM_BT_MAX	8u
 static struct {
-	bool present, host_link, asking, serial_only;
+	bool present, host_link, asking, serial_only, power_only;
 	hal_bt_peer_t found[4], linked[3], paired[SIM_BT_MAX];
 	uint8_t n_found, n_linked, n_paired, gen;
 	char name[HAL_BT_NAME_MAX + 1], pin[HAL_BT_PIN_MAX + 1];
@@ -2442,7 +2442,8 @@ static void sim_bt_reset(const char *mode)
 	memset(&sim_bt, 0, sizeof sim_bt);
 	if (strcmp(mode, "none") == 0)
 		return;
-	sim_bt.present = true;
+	sim_bt.power_only = strcmp(mode, "power") == 0;
+	sim_bt.present = !sim_bt.power_only;
 	sim_bt.serial_only = strcmp(mode, "serial") == 0;
 	snprintf(sim_bt.name, sizeof sim_bt.name, "N0CALL radio");
 	snprintf(sim_bt.pin, sizeof sim_bt.pin, "1234");
@@ -2489,6 +2490,7 @@ static void sim_bt_drop(hal_bt_peer_t *list, uint8_t *n, int i)
 }
 
 bool bt_present(void) { return sim_bt.present; }
+bool bt_power_only(void) { return sim_bt.power_only; }
 bool bt_serial_only(void) { return sim_bt.serial_only; }
 bool bt_lacks(uint8_t cap) { (void)cap; return false; }
 void bt_status(hal_bt_status_t *st)

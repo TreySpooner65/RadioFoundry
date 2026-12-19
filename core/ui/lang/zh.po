@@ -1240,14 +1240,19 @@ msgid "Hold"
 msgstr "按下保持"
 
 #: core/ui/ui_bt.c
-msgctxt "BT_STATE_NO_MODULE"
-msgid "No Bluetooth module found"
-msgstr "未找到Bluetooth"
+msgctxt "BT_STATE_POWER_UNVERIFIED"
+msgid "Power on, link unverified"
+msgstr "已通电，连接未验证"
 
 #: core/ui/ui_bt.c
 msgctxt "BT_STATE_OFF"
 msgid "Bluetooth is off"
 msgstr "Bluetooth已关闭"
+
+#: core/ui/ui_bt.c
+msgctxt "BT_STATE_NO_MODULE"
+msgid "No Bluetooth module found"
+msgstr "未找到Bluetooth"
 
 #: core/ui/ui_bt.c
 msgctxt "BT_STATE_STARTING"

@@ -147,6 +147,9 @@ typedef struct {
 	// A serial bridge only: devices link to it by themselves, and it can't scan, pair, be renamed or take a PIN
 	// (those calls answer false; the Bluetooth page dims their rows)
 	bool serial_only;
+	// A fitted module with power control but no verified data or control transport yet. Offer only power;
+	// status.present remains false until a module actually answers. Never expose a host stream in this mode.
+	bool power_only;
 	// What the module can't do (HAL_BT_CAP_*), 0 everything: those calls answer false and the menu dims their rows.
 	// NULL lacks nothing (a function: one driver serves modules that differ)
 	uint8_t (*lacks)(void);

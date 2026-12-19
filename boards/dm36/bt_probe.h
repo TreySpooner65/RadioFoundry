@@ -5,6 +5,11 @@
 #define DM36_BT_PROBE_H
 #include <stdbool.h>
 #include <stdint.h>
+#include "config.h"
+#if CONFIG_BT
+#include "hal_bt.h"
+extern const hal_bt_t dm36_bt_probe_hal;
+#endif
 void dm36_bt_probe_start(void);
 void dm36_bt_probe_poll(void);
 bool dm36_bt_probe_power(void);

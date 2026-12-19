@@ -7787,7 +7787,7 @@ static const char *set_why_not(const set_item_t *s)
 {
 #if CONFIG_BT
 	if (s->type == ST_ACTION && s->id == SA_BLUETOOTH)
-		return bt_present() ? NULL : TR(SET_WHY_NO_BLUETOOTH_MODULE, "No Bluetooth module found");
+		return (bt_present() || bt_power_only()) ? NULL : TR(SET_WHY_NO_BLUETOOTH_MODULE, "No Bluetooth module found");
 #endif
 	if (s->type == ST_ACTION)
 		return s->id >= SA_SIG_BEGIN && s->id <= SA_SIG_IDLE && !(CONFIG_BEEP && CONFIG_SIG_TONES) ?

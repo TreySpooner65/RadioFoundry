@@ -27,6 +27,6 @@ run-boards:: receiveControlTest
 
 TESTS += btProbeTest
 btProbeTest: $(HERE)btProbeTest.c $(HERE)../bt_probe.c $(HERE)../bt_probe.h $(HERE)../pins.h
-	$(CC) $(CFLAGS) -I$(dir $<).. -I$(ROOT)/platform/hrc7000 -o $@ $<
+	$(CC) $(CFLAGS) -I$(dir $<).. -I$(ROOT)/platform/hrc7000 -I$(ROOT)/core -I$(ROOT)/hal -o $@ $<
 run-boards:: btProbeTest
 	./btProbeTest

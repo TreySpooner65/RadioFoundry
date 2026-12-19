@@ -39,6 +39,15 @@ The keypad shares pins with the display. The two side keys have their own active
 
 Firmware drives PTB16 low during board initialization to disable the fitted module. The board uses the programming cable for host traffic.
 
+The optional `DM36_BT_PROBE=y` bench build exposes **Settings > Connections > Bluetooth**. With
+`CONFIG_BT=y`, the stored Bluetooth setting drives PTB16 high for On and low for Off. The menu reports
+power requested, not a verified link. No pairing, audio, AT commands, or wireless host stream is enabled.
+The board polls the already-muxed UART1 receiver at 115200 baud while power is requested. The debug
+link's `board` view reports `bt_probe` (requested power), `bt_rx_baud`, `bt_rx_good`, `bt_rx_bad` and
+`bt_rx_tail` (last four unflagged bytes). The receiver's connection to the module and its baud are not
+established. The normal build leaves the module disabled. The bench image preserves wired recovery;
+establish the module's advertising and both UART routes before adding a wireless host stream.
+
 ## 7. Display
 
 The shared ST7789-class display driver drives the 240 × 320 panel over the i8080 bus. Verify the visible edges and backlight on the handset. [Panel reset and initialization](display-st7789.md#reset-and-initialization)

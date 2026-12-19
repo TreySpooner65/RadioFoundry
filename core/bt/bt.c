@@ -86,6 +86,11 @@ bool bt_present(void)
 	return st.present;
 }
 
+bool bt_power_only(void)
+{
+	return board.bt != NULL && board.bt->power_only;
+}
+
 bool bt_serial_only(void)
 {
 	return board.bt != NULL && board.bt->serial_only;

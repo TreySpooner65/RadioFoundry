@@ -267,7 +267,7 @@ are dimmed until one is on, with the reason in a toast. A row for something the 
 `HAL_BT_CAP_*`: a Low Energy PTT button, the name, the PIN, the levels, a serial data link) is dimmed with "Not on
 this radio", and so is a device's Computer link without a serial data link. With a serial bridge (`serial_only`) every row but
 Bluetooth and Computer link is dimmed. Pair a device says "Connect from the phone or computer", since the other device
-starts the link; the others say "Not on this radio". Settings are stored in `settings_t.bt_off` and `bt_flags`
+starts the link; the others say "Not on this radio". A board with power control but no verified module transport (`hal_bt_t.power_only`) offers only the Bluetooth power switch and reports the link as unverified. It never supplies a host stream. Settings are stored in `settings_t.bt_off` and `bt_flags`
 ([settings-store.md](settings-store.md)).
 
 ## 8. BT01 speaker microphone (`CONFIG_BT01`)
